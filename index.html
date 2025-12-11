@@ -1,0 +1,229 @@
+	<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Akoo Shop</title>
+<style>
+  :root{
+    --bg1:#3b8ee3; --bg2:#1a237e;
+    --card-bg: rgba(0,0,0,0.7);
+    --accent:#ffeb3b;
+  }
+  body{
+    margin:0;font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:white;overflow-x:hidden;
+  }
+  header{
+    text-align:center;padding:18px;
+    background:linear-gradient(to right,#0d47a1,#1976d2);
+    box-shadow:0 4px 10px rgba(0,0,0,0.5);
+  }
+  header h1{margin:4px 0;font-size:30px;color:var(--accent);text-shadow:2px 2px #000;animation:titleGradient 3s infinite alternate;}
+  @keyframes titleGradient{0%{color:#ffeb3b}50%{color:#ff9100}100%{color:#ffeb3b}}
+  header p{margin:0;font-size:16px;color:#ffd700;font-weight:600;animation:glow 1.5s infinite alternate;text-shadow:0 0 5px #fff,0 0 10px #ffd700;}
+  @keyframes glow{0%{text-shadow:0 0 5px #fff,0 0 10px #ffd700;}50%{text-shadow:0 0 12px #fff,0 0 22px #ffd700;}100%{text-shadow:0 0 5px #fff,0 0 10px #ffd700;}}
+  .container{width:95%;max-width:1000px;margin:20px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;}
+  .product{
+    background:var(--card-bg);border-radius:12px;padding:14px;text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.5);transition:transform .18s,box-shadow .18s;position:relative;
+  }
+  .product:hover{transform:scale(1.03);box-shadow:0 8px 28px rgba(255,255,0,0.08);}
+  .product-info h2{margin:0;font-size:18px;color:var(--accent)}
+  .product-info p{margin:6px 0 12px;font-size:15px}
+  .btn{background:#ff3d00;border:none;padding:8px 16px;border-radius:8px;color:white;font-size:15px;cursor:pointer;transition:transform .12s}
+  .btn:active{transform:scale(.96)}
+  .cart-btn{position:fixed;bottom:14px;right:14px;background:#ff3d00;padding:10px 16px;border-radius:45px;color:white;font-size:14px;cursor:pointer;z-index:120}
+  .cart-modal{position:fixed;bottom:70px;right:14px;width:300px;max-height:380px;overflow-y:auto;background:rgba(0,0,0,0.92);padding:14px;border-radius:12px;display:none;color:white;z-index:119}
+  .cart-item{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #333}
+  .remove-btn{background:#c62828;border:none;color:white;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:13px}
+  .cart-total{font-weight:700;text-align:right;margin-top:8px}
+  .checkout-btn{width:100%;margin-top:10px;background:#2e7d32;padding:8px;border:none;color:white;border-radius:8px;font-size:15px;cursor:pointer}
+  .flying-gem{position:absolute;width:26px;height:26px;border-radius:50%;pointer-events:none;animation:flying 900ms forwards;z-index:999}
+  @keyframes flying{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(80px,-140px) scale(.45);opacity:0}}
+  .product-added{animation:flash .3s}
+  @keyframes flash{0%{box-shadow:0 0 10px #fff}50%{box-shadow:0 0 20px #fff}100%{box-shadow:0 0 0 #fff}}
+  /* Receipt popup */
+  #receipt-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:200}
+  #receipt{background:#121212;padding:18px;border-radius:12px;color:white;width:92%;max-width:420px;animation:popup .28s ease}
+  @keyframes popup{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+  #receipt h3{text-align:center;color:#ffd700;margin:0 0 10px}
+  #receipt ul{margin:10px 0;padding-left:18px}
+  #receipt .total{text-align:right;font-weight:700;margin-top:8px}
+  .whatsapp-btn{display:block;width:100%;text-align:center;background:#25D366;color:white;padding:10px;border-radius:8px;margin-top:12px;text-decoration:none}
+  /* Responsive tweaks */
+  @media(max-width:480px){
+    header h1{font-size:24px}
+    .product-info h2{font-size:16px}
+    .product-info p{font-size:14px}
+    .cart-modal{width:260px;bottom:74px;right:10px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Akoo Shop</h1>
+  <p>Brawl Stars Elmas & Pass Satışları</p>
+</header>
+
+<div class="container">
+  <div class="product" data-name="30 Elmas" data-price="2" data-type="gem">
+    <div class="product-info"><h2>30 Elmas</h2><p>Qiymət: <b>2 AZN</b></p></div>
+    <button class="btn" onclick="addToCart(this)">Səbətə əlavə et</button>
+  </div>
+
+  <div class="product" data-name="80 Elmas" data-price="6" data-type="gem">
+    <div class="product-info"><h2>80 Elmas</h2><p>Qiymət: <b>6 AZN</b></p></div>
+    <button class="btn" onclick="addToCart(this)">Səbətə əlavə et</button>
+  </div>
+
+  <div class="product" data-name="170 Elmas" data-price="11" data-type="gem">
+    <div class="product-info"><h2>170 Elmas</h2><p>Qiymət: <b>11 AZN</b></p></div>
+    <button class="btn" onclick="addToCart(this)">Səbətə əlavə et</button>
+  </div>
+
+  <div class="product" data-name="360 Elmas" data-price="21" data-type="gem">
+    <div class="product-info"><h2>360 Elmas</h2><p>Qiymət: <b>21 AZN</b></p></div>
+    <button class="btn" onclick="addToCart(this)">Səbətə əlavə et</button>
+  </div>
+
+  <div class="product" data-name="950 Elmas" data-price="51" data-type="gem">
+    <div class="product-info"><h2>950 Elmas</h2><p>Qiymət: <b>51 AZN</b></p></div>
+    <button class="btn" onclick="addToCart(this)">Səbətə əlavə et</button>
+  </div>
+
+  <div class="product" data-name="2000 Elmas" data-price="102" data-type="gem">
+    <div class="product-info"><h2>2000 Elmas</h2><p>Qiymət: <b>102 AZN</b></p></div>
+    <button class="btn" onclick="addToCart(this)">Səbətə əlavə et</button>
+  </div>
+
+  <div class="product" data-name="Brawl Pass" data-price="8" data-type="pass">
+    <div class="product-info"><h2>Brawl Pass</h2><p>Qiymət: <b>8 AZN</b></p></div>
+    <button class="btn" onclick="addToCart(this)">Səbətə əlavə et</button>
+  </div>
+
+  <div class="product" data-name="Brawl Pass Plus" data-price="11" data-type="pass">
+    <div class="product-info"><h2>Brawl Pass Plus</h2><p>Qiymət: <b>11 AZN</b></p></div>
+    <button class="btn" onclick="addToCart(this)">Səbətə əlavə et</button>
+  </div>
+
+  <div class="product" data-name="Pro Pass" data-price="27" data-type="propass">
+    <div class="product-info"><h2>Pro Pass</h2><p>Qiymət: <b>27 AZN</b></p></div>
+    <button class="btn" onclick="addToCart(this)">Səbətə əlavə et</button>
+  </div>
+</div>
+
+<!-- Cart -->
+<div class="cart-modal" id="cart-modal">
+  <h3 style="margin:0 0 8px">Sənin Səbətin</h3>
+  <div id="cart-items"></div>
+  <div class="cart-total" id="cart-total">Cəmi: 0 AZN</div>
+  <button class="checkout-btn" onclick="checkout()">Sifariş et</button>
+</div>
+
+<button class="cart-btn" onclick="toggleCart()">Səbət (<span id="cart-count">0</span>)</button>
+
+<!-- Receipt popup -->
+<div id="receipt-overlay">
+  <div id="receipt">
+    <h3>Sifariş Qəbzi</h3>
+    <ul id="receipt-list"></ul>
+    <div class="total" id="receipt-total"></div>
+    <a id="whatsapp-btn" class="whatsapp-btn" target="_blank" href="#">WhatsApp-a Göndər</a>
+  </div>
+</div>
+
+<script>
+/* Simple cart logic + flying gem + receipt */
+let cart = [];
+
+function addToCart(btn){
+  const product = btn.parentElement;
+  const name = product.dataset.name;
+  const price = parseFloat(product.dataset.price);
+  const type = product.dataset.type || 'gem';
+  let found = cart.find(i => i.name === name);
+  if(found) found.quantity++;
+  else cart.push({name, price, quantity:1, type});
+  updateCart(true);
+  flyGem(btn, type);
+  flashProduct(product);
+}
+
+function updateCart(animate=false){
+  const list = document.getElementById('cart-items');
+  const countEl = document.getElementById('cart-count');
+  const totalEl = document.getElementById('cart-total');
+  list.innerHTML = '';
+  let total = 0, count = 0;
+  cart.forEach((item, idx) => {
+    total += item.price * item.quantity;
+    count += item.quantity;
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `${item.name} x${item.quantity} - ${item.price*item.quantity} AZN <button class="remove-btn" onclick="removeFromCart(${idx})">X</button>`;
+    if(animate && idx === cart.length -1) div.classList.add('product-added');
+    list.appendChild(div);
+  });
+  countEl.textContent = count;
+  totalEl.textContent = 'Cəmi: ' + total + ' AZN';
+}
+
+function removeFromCart(i){
+  cart.splice(i,1);
+  updateCart();
+}
+
+function toggleCart(){
+  const m = document.getElementById('cart-modal');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+
+/* Checkout & receipt popup */
+function checkout(){
+  if(cart.length === 0){ alert('Səbət boşdur!'); return; }
+  const receiptList = document.getElementById('receipt-list');
+  receiptList.innerHTML = '';
+  let total = 0;
+  cart.forEach(item=>{
+    const li = document.createElement('li');
+    li.textContent = `${item.name} x${item.quantity} - ${item.price*item.quantity} AZN`;
+    receiptList.appendChild(li);
+    total += item.price*item.quantity;
+  });
+  document.getElementById('receipt-total').textContent = 'Cəmi: ' + total + ' AZN';
+  let text = encodeURIComponent('Sifariş Qəbzi:\n' + cart.map(i=>`${i.name} x${i.quantity} - ${i.price*i.quantity} AZN`).join('\n') + `\nCəmi: ${total} AZN`);
+  document.getElementById('whatsapp-btn').href = 'https://wa.me/994557536868?text=' + text;
+  document.getElementById('receipt-overlay').style.display = 'flex';
+}
+
+/* close receipt when clicking overlay */
+document.getElementById('receipt-overlay').addEventListener('click', e=>{
+  if(e.target.id === 'receipt-overlay') document.getElementById('receipt-overlay').style.display = 'none';
+});
+
+/* flying gem */
+function flyGem(btn, type){
+  const gem = document.createElement('div');
+  gem.className = 'flying-gem';
+  const rect = btn.getBoundingClientRect();
+  gem.style.left = (rect.left + rect.width/2) + 'px';
+  gem.style.top = (rect.top) + 'px';
+  if(type === 'gem') gem.style.background = 'radial-gradient(circle,#ffd700,#ffeb3b)';
+  else if(type === 'pass') gem.style.background = 'radial-gradient(circle,#00bfff,#1e90ff)';
+  else if(type === 'propass') gem.style.background = 'radial-gradient(circle,#ff4d4d,#ff1a1a)';
+  document.body.appendChild(gem);
+  setTimeout(()=> gem.remove(), 900);
+}
+
+/* flash product card */
+function flashProduct(product){
+  product.classList.add('product-added');
+  setTimeout(()=> product.classList.remove('product-added'), 300);
+}
+</script>
+
+</body>
+</html>
